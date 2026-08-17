@@ -1,0 +1,54 @@
+model:
+    module: SLB-Net
+    open_clip_model: ViT-B-32
+    open_clip_pretrained:
+    pretrained_checkpoint: pretrained/RS5M_ViT-B-32_RSICD.pt
+    name: SLB-Net
+    num_queries: 10
+    query_selection:
+        score_fusion: "max"
+        ot_lambda: 0.05
+        sinkhorn_iterations: 50
+    bbox_loss_coef: 5.0
+    giou_loss_coef: 2.0
+dataset:
+    datatype: rsitmd
+    manifest_path: 'splits/rsitmd.json'
+    xml_path: 'annotations/rsitmd/'
+    image_path: 'images/rsitmd/'
+    batch_size: 700
+    batch_size_val: 70
+    workers: 3
+    persistent_workers: false
+    captions_per_image: 5
+    strict_annotations: true
+    allow_incomplete_annotations: true
+    warn_incomplete_annotations: false
+    allow_corrupt_images: false
+    use_train_augmentation: false
+optim:
+    epochs: 10
+    lr: 0.0001
+    optimizer: adam
+    weight_decay: 0.01
+    warmup_epochs: 5
+    retrieval_loss_weight: 1.0
+    grounding_loss_weight: 1.0
+    retrieval_loss_reduction: paper
+    lr_decay_param: 0.85
+    lr_update_epoch: 20
+    grad_clip: 0
+    max_violation: 0
+    margin: 0.2
+    resume: False
+logs:
+    eval_step: 1
+    print_freq: 10
+    ckpt_save_path: "checkpoint/"
+    logger_name: 'logs/'
+    run_name: slbnet_main
+k_fold:
+    experiment_name: 'rsitmd'
+    nums: 1
+    current_num: 0
+seed: 2026

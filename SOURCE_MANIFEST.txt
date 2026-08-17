@@ -1,0 +1,26 @@
+Included:
+  README.md
+  requirements.txt
+  train.py
+  test.py
+  data.py
+  engine.py
+  utils.py
+  experiment.py
+  tensorboard_compat.py
+  validate_data.py
+  layers/__init__.py
+  layers/SLB-Net.py
+  option/RSITMD.yaml
+  option/RSICD.yaml
+  splits/rsitmd.json
+  splits/rsicd.json
+
+Not included:
+  sensitivity.py
+  exec/
+  tests/
+  vocab/
+  data/*_precomp/*.txt
+  PROVENANCE.md
+  checkpoints, logs, pretrained weights, images, XML annotations, and outputs

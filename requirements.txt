@@ -1,0 +1,10 @@
+torch==2.6.0
+torchvision==0.21.0
+open-clip-torch==2.32.0
+numpy==2.2.6
+PyYAML==6.0.2
+Pillow==11.3.0
+scipy==1.15.2
+transformers==4.51.3
+tensorboard-logger==0.1.0
+protobuf<4
